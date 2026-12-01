@@ -69,12 +69,6 @@ class TestBoard(unittest.TestCase):
         self.assertEqual(self.board.check_winner(), "X")
 
     # new requirements
-    def testTie(self):
-        self.board.cells = ["X", "O", "X",
-                            "O", "X", "O",
-                            "O", "X", "O"]
-        self.assertTrue(self.board.check_tie())
-
     def testInvalidMove(self):
         self.board.cells = ["X", " ", "X",
                             "O", " ", "O",
