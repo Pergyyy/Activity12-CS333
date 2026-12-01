@@ -8,12 +8,16 @@ class TestBoard(unittest.TestCase):
         self.board = Board()
 
     def testEmptyBoard(self):
+        self.board.cells = ["X", "X", "X",
+                            " ", " ", " ",
+                            " ", " ", " "]
+        self.board.emptyBoard()
         self.assertEqual(self.board.cells, [" "] * 9)
     
     def testValidMove(self):
-        result = self.board.make_move(0, "X")
-        self.assertTrue(result)
+        result = self.board.make_move(1, "X")
         self.assertEqual(self.board.cells[0], "X")
+        self.assertTrue(result)
 
     def testRowOneWin(self):
         self.board.cells = ["X", "X", "X",
@@ -26,6 +30,7 @@ class TestBoard(unittest.TestCase):
                             "X", "X", "X",
                             " ", " ", " "]
         self.assertEqual(self.board.check_winner(), "X")
+
 
     def testRowThreeWin(self):
         self.board.cells = [" ", " ", " ",
@@ -63,7 +68,20 @@ class TestBoard(unittest.TestCase):
                             "X", " ", " "]
         self.assertEqual(self.board.check_winner(), "X")
 
+    # new requirements
+    def testTie(self):
+        self.board.cells = ["X", "O", "X",
+                            "O", "X", "O",
+                            "O", "X", "O"]
+        self.assertTrue(self.board.check_tie())
+
     def testInvalidMove(self):
-        result = self.board.make_move(11, "X")
-        with self.assertRaises(IndexError):
-            self.assertFalse(result)
+        self.board.cells = ["X", " ", "X",
+                            "O", " ", "O",
+                            " ", "X", "O"]
+        result = self.board.make_move(1, "O")
+        self.assertEqual(self.board.cells[0], "X")
+        self.assertFalse(result)
+
+if __name__ == '__main__':
+    unittest.main()
